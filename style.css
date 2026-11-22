@@ -1,0 +1,281 @@
+:root {
+  --ink: #1d2733;
+  --muted: #5d6b7a;
+  --line: #d9dee4;
+  --cold: #2166ac;
+  --warm: #b2182b;
+  --accent: #111;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font: 100%/1.55 system-ui, sans-serif;
+  color: var(--ink);
+  max-width: 980px;
+  margin-inline: auto;
+  padding: 1.5rem 1rem 4rem;
+  background: #fff;
+}
+
+header {
+  margin-block: 2rem 3rem;
+}
+
+.kicker {
+  margin: 0;
+  font-size: 0.85rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+h1 {
+  font-size: clamp(2.4rem, 6vw, 4rem);
+  line-height: 1.05;
+  margin: 0.2em 0;
+}
+
+h2 {
+  font-size: 1.6rem;
+  line-height: 1.2;
+  margin-top: 0;
+}
+
+h3 {
+  margin-bottom: 0.2em;
+}
+
+.byline {
+  margin: 0;
+  color: var(--muted);
+}
+
+.hook {
+  font-size: 1.35rem;
+  max-width: 34em;
+  margin-top: 1.2em;
+}
+
+section {
+  margin-block: 3.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+}
+
+section > p {
+  max-width: 46em;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+  margin-block: 1rem;
+}
+
+.controls label {
+  font-weight: 600;
+}
+
+input,
+button {
+  font: inherit;
+}
+
+#guess-slider {
+  flex: 1;
+  min-width: 14rem;
+  max-width: 28rem;
+}
+
+#guess-year {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  min-width: 3em;
+}
+
+#birth-year {
+  width: 6em;
+}
+
+#country-search {
+  width: 16em;
+}
+
+button {
+  padding: 0.35em 0.9em;
+  border: 1px solid var(--ink);
+  border-radius: 0.3em;
+  background: var(--ink);
+  color: #fff;
+  cursor: pointer;
+}
+
+button:disabled {
+  background: #fff;
+  color: var(--muted);
+  border-color: var(--line);
+  cursor: default;
+}
+
+.result {
+  min-height: 3.2em;
+  font-size: 1.1rem;
+}
+
+.caption {
+  font-size: 0.9rem;
+  color: var(--muted);
+}
+
+.tag {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  vertical-align: middle;
+  padding: 0.15em 0.6em;
+  border: 1px solid var(--line);
+  border-radius: 1em;
+  color: var(--muted);
+}
+
+svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+svg text {
+  font-size: 12px;
+  fill: var(--ink);
+}
+
+.gridlines line {
+  stroke: var(--line);
+}
+
+.gridlines path {
+  display: none;
+}
+
+.bars rect {
+  fill: var(--cold);
+  transition: opacity 600ms;
+}
+
+.bars.hidden rect {
+  opacity: 0;
+  pointer-events: none;
+}
+
+.bars rect:hover {
+  fill: #0b3d73;
+}
+
+.guess-marker line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 4 3;
+}
+
+.guess-marker text,
+.answer-marker text,
+.birth-marker text,
+.row-label {
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.answer-marker line {
+  stroke: var(--warm);
+  stroke-width: 1.5;
+}
+
+.answer-marker text {
+  fill: var(--warm);
+}
+
+.answer-marker {
+  transition: opacity 600ms;
+}
+
+.answer-marker.hidden {
+  opacity: 0;
+}
+
+.axis-label {
+  fill: var(--muted);
+}
+
+.cells rect {
+  shape-rendering: crispEdges;
+}
+
+.cells rect:hover {
+  stroke: #000;
+  stroke-width: 1;
+}
+
+#grid .cells {
+  cursor: pointer;
+}
+
+.before-birth {
+  fill: #fff;
+  opacity: 0.72;
+  pointer-events: none;
+}
+
+.birth-marker line {
+  stroke: var(--accent);
+  stroke-width: 1.5;
+}
+
+.row-highlight {
+  fill: none;
+  stroke: #000;
+  stroke-width: 1.5;
+  pointer-events: none;
+}
+
+#stripe .faded {
+  opacity: 0.25;
+}
+
+.tooltip {
+  position: fixed;
+  margin: 0;
+  padding: 0.45em 0.7em;
+  background: rgba(255, 255, 255, 0.95);
+  border: 1px solid var(--line);
+  border-radius: 0.35em;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  font-size: 0.9rem;
+  pointer-events: none;
+  z-index: 10;
+}
+
+.tooltip dt {
+  font-weight: 700;
+}
+
+.tooltip dd {
+  margin: 0;
+}
+
+.tooltip[hidden] {
+  display: none;
+}
+
+footer {
+  border-top: 1px solid var(--line);
+  padding-top: 1rem;
+  font-size: 0.9rem;
+  color: var(--muted);
+}
