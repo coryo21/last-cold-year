@@ -48,6 +48,7 @@ async function loadData() {
         values,
         coldYears,
         lastCold: d3.max(coldYears) ?? 0,
+        recent: d3.mean(values.slice(-10).filter((v) => v !== null)),
       };
     });
 }
@@ -226,7 +227,7 @@ function renderLegend() {
     .text('°C compared with the 1951 to 1980 average for that country');
 }
 
-function renderLifetime(countries) {
+function renderLifetime(countries, onSelect) {
   const sorted = d3.sort(countries, (a, b) => a.lastCold - b.lastCold || d3.ascending(a.name, b.name));
   const byName = new Map(sorted.map((c) => [c.name.toLowerCase(), c]));
 
@@ -340,6 +341,7 @@ function renderLifetime(countries) {
     rowHighlight.attr('y', margin.top + row * rowHeight - 2);
     rowLabel.attr('y', margin.top + row * rowHeight + rowHeight / 2).text(`◀ ${shortName}`);
     stripeLabel.text(shortName);
+    onSelect(selected);
 
     stripeCells
       .selectAll('rect')
@@ -384,7 +386,155 @@ function renderLifetime(countries) {
   update();
 }
 
+function renderUnequal(countries) {
+  const ranked = d3.sort(
+    countries.filter((c) => c.recent !== undefined),
+    (c) => c.recent,
+  );
+  const height = 420;
+  const margin = { top: 30, right: 30, bottom: 40, left: 50 };
+  const svg = d3.select('#warming-chart');
+  const result = document.getElementById('brush-result');
+  const formatAverage = d3.format('+.1f');
+
+  const x = d3
+    .scaleLinear()
+    .domain([-1, ranked.length])
+    .range([margin.left, WIDTH - margin.right]);
+  const y = d3
+    .scaleLinear()
+    .domain([0, d3.max(ranked, (c) => c.recent)])
+    .nice()
+    .range([height - margin.bottom, margin.top]);
+
+  svg
+    .append('g')
+    .attr('class', 'gridlines')
+    .attr('transform', `translate(${margin.left}, 0)`)
+    .call(d3.axisLeft(y).tickFormat('').tickSize(-(WIDTH - margin.left - margin.right)));
+
+  svg
+    .append('g')
+    .attr('transform', `translate(${margin.left}, 0)`)
+    .call(d3.axisLeft(y).tickFormat((d) => (d === 0 ? '0' : `+${d}`)));
+
+  svg
+    .append('text')
+    .attr('class', 'axis-label')
+    .attr('x', margin.left - 34)
+    .attr('y', margin.top - 14)
+    .text('°C above normal, average for 2015 to 2024');
+
+  svg
+    .append('text')
+    .attr('class', 'axis-label')
+    .attr('x', margin.left)
+    .attr('y', height - 10)
+    .text('← warmed the least');
+  svg
+    .append('text')
+    .attr('class', 'axis-label')
+    .attr('x', WIDTH - margin.right)
+    .attr('y', height - 10)
+    .attr('text-anchor', 'end')
+    .text('warmed the most →');
+
+  const zero = svg.append('g').attr('class', 'zero-line');
+  zero
+    .append('line')
+    .attr('x1', margin.left)
+    .attr('x2', WIDTH - margin.right)
+    .attr('y1', y(0))
+    .attr('y2', y(0));
+  zero
+    .append('text')
+    .attr('x', WIDTH - margin.right)
+    .attr('y', y(0) - 8)
+    .attr('text-anchor', 'end')
+    .text('Normal. No country is at or below this line');
+
+  const median = d3.median(ranked, (c) => c.recent);
+  const medianLine = svg.append('g').attr('class', 'median-line');
+  medianLine
+    .append('line')
+    .attr('x1', margin.left)
+    .attr('x2', WIDTH - margin.right)
+    .attr('y1', y(median))
+    .attr('y2', y(median));
+  medianLine
+    .append('text')
+    .attr('x', margin.left + 6)
+    .attr('y', y(median) - 6)
+    .text(`Half of all countries are above ${formatAverage(median)} °C`);
+
+  const dots = svg
+    .append('g')
+    .attr('class', 'dots')
+    .selectAll('circle')
+    .data(ranked)
+    .join('circle')
+    .attr('cx', (d, i) => x(i))
+    .attr('cy', (d) => y(d.recent))
+    .attr('r', 4.5)
+    .attr('fill', (d) => color(d.recent))
+    .on('mousemove', (event, d) =>
+      showTooltip(event, d.name, `${formatChange(d.recent)} °C above normal, 2015 to 2024`),
+    )
+    .on('mouseleave', hideTooltip);
+
+  const labels = svg.append('g').attr('class', 'dot-labels');
+  const callouts = [ranked[0], ranked.find((c) => c.name === 'Austria'), ranked.at(-1)];
+  labels
+    .selectAll('text')
+    .data(callouts)
+    .join('text')
+    .attr('x', (d) => x(ranked.indexOf(d)) + (d === ranked[0] ? 10 : -10))
+    .attr('y', (d) => y(d.recent) + (d === ranked[0] ? 18 : -14))
+    .attr('text-anchor', (d) => (d === ranked[0] ? 'start' : 'end'))
+    .text((d) => `${d.name} ${formatAverage(d.recent)}`);
+
+  const picked = svg.append('g').attr('class', 'picked');
+  picked.append('circle').attr('r', 9);
+  picked.append('text').attr('text-anchor', 'middle');
+
+  function brushed(event) {
+    const selection = event.selection;
+    dots.classed('selected', (d, i) => isSelected(selection, i, d));
+    const group = ranked.filter((d, i) => isSelected(selection, i, d));
+    if (group.length === 0) {
+      result.textContent = 'Drag across a group of dots to see which countries are in it.';
+      return;
+    }
+    const names = group.map((c) => c.name);
+    const shown = names.length > 24 ? `${names.slice(0, 24).join(', ')} and ${names.length - 24} more` : listNames(names);
+    const noun = group.length === 1 ? 'country' : 'countries';
+    result.textContent = `You selected ${group.length} ${noun} that averaged ${formatAverage(d3.mean(group, (c) => c.recent))} °C above normal. ${shown}.`;
+  }
+
+  function isSelected(selection, i, d) {
+    if (!selection) return false;
+    const [[x0, y0], [x1, y1]] = selection;
+    return x(i) >= x0 && x(i) <= x1 && y(d.recent) >= y0 && y(d.recent) <= y1;
+  }
+
+  svg.call(d3.brush().extent([[margin.left, margin.top], [WIDTH - margin.right, height - margin.bottom]]).on('start brush end', brushed));
+  svg.selectAll('.dots, .dot-labels, .picked').raise();
+
+  return (country) => {
+    const i = ranked.indexOf(country);
+    picked.attr('hidden', i < 0 ? true : null);
+    if (i < 0) return;
+    picked.select('circle').attr('cx', x(i)).attr('cy', y(country.recent));
+    picked
+      .select('text')
+      .attr('x', Math.min(WIDTH - 90, Math.max(110, x(i))))
+      .attr('y', y(country.recent) - 18)
+      .text(`${country.name} ${formatAverage(country.recent)}`);
+  };
+}
+
 const countries = await loadData();
 renderGuess(countries);
 renderLegend();
-renderLifetime(countries);
+const showPicked = renderUnequal(countries);
+renderLifetime(countries, showPicked);

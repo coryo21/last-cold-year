@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Last Cold Year</title>
-    <link rel="stylesheet" href="style.css" />
-    <script src="main.js" type="module"></script>
+    <link rel="stylesheet" href="style.css?v=2" />
+    <script src="main.js?v=2" type="module"></script>
   </head>
   <body>
     <header>
-      <p class="kicker">DSC 209R Final Project · Initial Prototype</p>
+      <p class="kicker">DSC 209R Final Project</p>
       <h1>The Last Cold Year</h1>
       <p class="byline">Cory Ornelas</p>
       <p class="hook">
@@ -75,47 +75,39 @@
       </section>
 
       <section id="act-unequal">
-        <h2>3. Not everyone warmed the same <span class="tag">coming next</span></h2>
+        <h2>3. Not everyone warmed the same</h2>
         <p>
-          The last part will compare how much each country has warmed. Over the
-          last ten years Austria has averaged about 2.3 °C above its normal,
-          while Chile has averaged about 0.6 °C. This section will be a chart
-          of every country where the reader can brush a group and see who is in
-          it.
+          The cold years ended everywhere, but the warming did not land evenly.
+          Each dot below is one country, placed by how far its last ten years
+          have run above its own normal. The dots are lined up from the least
+          warming on the left to the most on the right.
+        </p>
+        <p id="brush-result" class="result">
+          Drag across a group of dots to see which countries are in it.
+        </p>
+        <svg id="warming-chart" viewBox="0 0 960 420" role="img"
+          aria-label="Every country sorted by average temperature change from 2015 to 2024"></svg>
+        <p class="caption">
+          Average temperature change for 2015 to 2024 compared with each
+          country's 1951 to 1980 average. Hover a dot for the country and its
+          number. The country you picked in part 2 is circled. Countries with
+          no data for these years are left out.
         </p>
       </section>
 
-      <section id="writeup">
-        <h2>Prototype writeup</h2>
-        <h3>What have you done so far?</h3>
+      <section id="takeaway">
+        <h2>What to take away</h2>
         <p>
-          I picked the IMF Climate Change Indicators dataset and pulled the
-          yearly surface temperature change for every country from 1961 to
-          2024. I checked the main finding in the data before building
-          anything, and no country has had a colder than normal year since
-          2012. For the proposal I made six static charts to test the idea,
-          including one that weights countries by population to make sure the
-          result is not just coming from small countries. For this prototype I
-          built the page structure with three sections and finished rough
-          versions of the first two. The first one lets the reader guess the
-          last cold year with a slider and then reveals a bar chart with their
-          guess and the real answer marked. The second one draws a grid of
-          every country by year, and the reader can type a birth year, search
-          for a country, hover for exact values and click a row to select it.
+          For most of the last century a cold year was an ordinary thing, and
+          every country had them. But the last one anywhere was in 2012, and
+          since then not a single country has dipped below its own normal even
+          once. So a child born in 2013 has only ever known a warm world, and
+          the only thing that changes from country to country is how warm.
         </p>
-        <h3>What will be the most challenging of your project to design and why?</h3>
         <p>
-          The hardest part is going to be the grid in the second section. It
-          has 225 countries and 64 years, which is more than 14,000 cells, so
-          each row is only a few pixels tall and there is no room for country
-          names. I need the reader to find their own country quickly without
-          losing the overall pattern, and right now the highlighted row is easy
-          to miss. I also have to decide how to order the rows, because sorting
-          by last cold year makes a clean shape but separates countries that
-          are neighbors. The other challenge is the third section, since a
-          chart of who warmed the most could pull attention away from the main
-          takeaway if I am not careful. I want all three sections to build
-          toward one idea instead of feeling like three separate charts.
+          This is easy to miss in a single global average line, because an
+          average hides whether anyone is still getting cold years. Counting
+          countries one at a time shows that nobody is.
         </p>
       </section>
     </main>

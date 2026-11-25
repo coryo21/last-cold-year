@@ -273,9 +273,64 @@ svg text {
   display: none;
 }
 
+.dots circle {
+  stroke: rgba(0, 0, 0, 0.45);
+  stroke-width: 0.75;
+}
+
+.dots circle.selected {
+  stroke: #000;
+  stroke-width: 2;
+}
+
+.zero-line line {
+  stroke: var(--cold);
+  stroke-width: 2;
+}
+
+.zero-line text {
+  fill: var(--cold);
+  font-size: 13px;
+  font-weight: 700;
+}
+
+.median-line line {
+  stroke: var(--muted);
+  stroke-dasharray: 4 3;
+}
+
+.median-line text {
+  fill: var(--muted);
+}
+
+.dot-labels text,
+.picked text {
+  font-size: 13px;
+  font-weight: 700;
+  pointer-events: none;
+}
+
+.picked circle {
+  fill: none;
+  stroke: #000;
+  stroke-width: 2;
+  pointer-events: none;
+}
+
+.selection {
+  fill-opacity: 0.12;
+  stroke: var(--ink);
+  stroke-opacity: 0.7;
+  stroke-dasharray: 5 3;
+}
+
 footer {
   border-top: 1px solid var(--line);
   padding-top: 1rem;
   font-size: 0.9rem;
   color: var(--muted);
+}
+
+#brush-result {
+  min-height: 5em;
 }
