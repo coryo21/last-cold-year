@@ -19,6 +19,22 @@
     </header>
 
     <main>
+      <section id="about-data">
+        <h2>About the data</h2>
+        <p>
+          The data is the Annual Surface Temperature Change indicator from the IMF Climate Change Indicators Dashboard. The IMF gets it from the FAOSTAT Temperature Change domain at the Food and Agriculture Organization, and FAO builds it from GISTEMP, the surface temperature record kept by the NASA Goddard Institute for Space Studies.
+        </p>
+        <p>
+          Each value is a temperature anomaly in degrees Celsius. An anomaly is not the actual temperature. It is the difference between the mean land surface air temperature of a country in a given year and the mean for that same country over the baseline period of 1951 to 1980. A value of 0 means the year matched the baseline, a negative value means it was colder, and a positive value means it was warmer. Using anomalies is what makes it fair to compare a cold country with a hot one, because each is measured against its own history.
+        </p>
+        <p>
+          The file has one row per country and one column per year from 1961 to 2024. I removed the world total and the regional aggregates, which leaves 225 countries and territories. Not every country has a value in every year, so the number of countries with data changes over time. In 1965 there were 188.
+        </p>
+        <p>
+          I define a colder than normal year as any year with an anomaly below 0. There are some limits to keep in mind. The values are annual means, so they hide cold seasons inside a warm year. They cover land only. And every country counts the same no matter how many people live there.
+        </p>
+      </section>
+
       <section id="act-guess">
         <h2>1. Make a guess first</h2>
         <p>
@@ -42,6 +58,13 @@
           Each bar counts the countries and territories whose yearly land
           temperature came in below their own 1951 to 1980 average. Hover a bar
           for the numbers.
+        </p>
+        <h3>How to read this chart</h3>
+        <p>
+          This is a bar chart of a count over time. The horizontal axis is a band scale with one band for each year from 1961 to 2024. The vertical axis is a linear scale that starts at zero, and the height of each bar is the number of countries with an anomaly below 0 in that year. Starting at zero matters here because the bar lengths can be compared directly.
+        </p>
+        <p>
+          The count is taken out of the countries that have data in that year, which is why the tooltip shows both numbers. In 1965 it was 167 out of 188. The dashed line is an annotation for your guess and the label at 2012 marks the last year with a count above zero. From 2013 to 2024 the count is zero in every year, so the empty space on the right side is the finding.
         </p>
       </section>
 
@@ -72,6 +95,16 @@
           earliest at the top. Hover a cell for the country, year and value.
           Click a row to select that country. Gray means no data.
         </p>
+        <h3>How to read this chart</h3>
+        <p>
+          This is a heatmap with 225 rows and 64 columns, which is 14,400 cells. Each cell is one country in one year, and the anomaly is encoded as color. Position only tells you which country and which year you are looking at.
+        </p>
+        <p>
+          The color comes from a diverging scale that is centered on 0. Blue is below the baseline, red is above it, and the color gets darker as the value moves away from 0. The scale runs from minus 2.5 to plus 2.5 degrees and is clamped, so anything beyond that range gets the darkest color. A diverging scale fits this data because the values have a meaningful midpoint, which is the baseline. Gray cells are missing values.
+        </p>
+        <p>
+          The rows are sorted by the last year each country had an anomaly below 0, with ties broken by name. That ordering turns the boundary between blue and red into a visible edge that moves to the right as you go down the page and stops at 2012. The marker shows your birth year, so the cells to the right of it are your lifetime. Hovering a cell shows the exact anomaly, and clicking a row selects that country.
+        </p>
       </section>
 
       <section id="act-unequal">
@@ -92,6 +125,16 @@
           country's 1951 to 1980 average. Hover a dot for the country and its
           number. The country you picked in part 2 is circled. Countries with
           no data for these years are left out.
+        </p>
+        <h3>How to read this chart</h3>
+        <p>
+          This is a ranked dot plot. For each country I took the mean anomaly over the last ten years, 2015 to 2024, and skipped any missing years. The vertical axis is a linear scale that starts at zero and shows that ten year mean in degrees Celsius. The countries are then sorted from the smallest value to the largest and spread evenly from left to right, so the horizontal position is only the rank. The height of the dot is the number.
+        </p>
+        <p>
+          The line at 0 is the baseline, and no country sits at or below it. The second line is the median, which is plus 1.4 degrees, so half of the countries are above it. Chile at plus 0.5, Austria at plus 2.3 and Svalbard at plus 3.5 are labeled as reference points, and the circled dot is the country you picked in part 2.
+        </p>
+        <p>
+          Dragging a rectangle across the chart selects the dots inside it. The page then lists those countries and reports their average. The steep rise at the right end of the curve shows that a small group of countries warmed far more than the rest.
         </p>
       </section>
 
