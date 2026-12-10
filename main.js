@@ -533,8 +533,102 @@ function renderUnequal(countries) {
   };
 }
 
+function renderSummaryBars(selector, data, label, describe) {
+  const height = 300;
+  const margin = { top: 40, right: 20, bottom: 30, left: 50 };
+  const svg = d3.select(selector);
+
+  const x = d3
+    .scaleBand()
+    .domain(data.map((d) => d.label))
+    .range([margin.left, WIDTH - margin.right])
+    .padding(0.3);
+  const y = d3
+    .scaleLinear()
+    .domain([0, d3.max(data, (d) => d.value)])
+    .nice()
+    .range([height - margin.bottom, margin.top]);
+
+  svg
+    .append('g')
+    .attr('class', 'gridlines')
+    .attr('transform', `translate(${margin.left}, 0)`)
+    .call(d3.axisLeft(y).ticks(5).tickFormat('').tickSize(-(WIDTH - margin.left - margin.right)));
+
+  svg
+    .append('g')
+    .attr('transform', `translate(0, ${height - margin.bottom})`)
+    .call(d3.axisBottom(x).tickSizeOuter(0));
+
+  svg.append('g').attr('transform', `translate(${margin.left}, 0)`).call(d3.axisLeft(y).ticks(5));
+
+  svg
+    .append('text')
+    .attr('class', 'axis-label')
+    .attr('x', margin.left - 34)
+    .attr('y', margin.top - 24)
+    .text(label);
+
+  svg
+    .append('g')
+    .attr('class', 'bars')
+    .selectAll('rect')
+    .data(data)
+    .join('rect')
+    .attr('x', (d) => x(d.label))
+    .attr('y', (d) => y(d.value))
+    .attr('width', x.bandwidth())
+    .attr('height', (d) => y(0) - y(d.value))
+    .on('mousemove', (event, d) => showTooltip(event, d.label, describe(d)))
+    .on('mouseleave', hideTooltip);
+}
+
+function renderTakeaway(countries) {
+  const coldCount = (i) => countries.filter((c) => c.values[i] !== null && c.values[i] < 0).length;
+  const lastYear = d3.max(YEARS.filter((year, i) => coldCount(i) > 0));
+  const since = d3.sum(YEARS.map((year, i) => (year > lastYear ? coldCount(i) : 0)));
+  const latest = countries.map((c) => c.values[YEARS.length - 1]).filter((v) => v !== null);
+  const above = latest.filter((v) => v > 1).length / latest.length;
+  const median = d3.median(countries, (c) => c.recent);
+
+  document.getElementById('stat-last').textContent = lastYear;
+  document.getElementById('stat-since').textContent = since;
+  document.getElementById('stat-above').textContent = d3.format('.0%')(above);
+  document.getElementById('stat-median').textContent = `${d3.format('+.1f')(median)} °C`;
+
+  const decades = d3.range(1961, 2025, 10).map((start) => {
+    const end = Math.min(start + 9, 2024);
+    const cells = countries.flatMap((c) =>
+      c.values.filter((v, i) => YEARS[i] >= start && YEARS[i] <= end && v !== null),
+    );
+    const cold = cells.filter((v) => v < 0).length;
+    return { label: `${start} to ${end}`, value: (100 * cold) / cells.length, cold, total: cells.length };
+  });
+  renderSummaryBars(
+    '#decade-chart',
+    decades,
+    'Percent of country years colder than normal',
+    (d) => `${d3.format('.1f')(d.value)}% (${d.cold} of ${d.total} country years)`,
+  );
+
+  const groups = [
+    { label: 'None in the data', value: countries.filter((c) => c.lastCold === 0).length },
+    ...d3.range(1960, 2020, 10).map((start) => ({
+      label: `${start}s`,
+      value: countries.filter((c) => c.lastCold >= start && c.lastCold < start + 10).length,
+    })),
+  ];
+  renderSummaryBars(
+    '#lastcold-chart',
+    groups,
+    'Number of countries',
+    (d) => `${d.value} countries had their last cold year here`,
+  );
+}
+
 const countries = await loadData();
 renderGuess(countries);
 renderLegend();
 const showPicked = renderUnequal(countries);
 renderLifetime(countries, showPicked);
+renderTakeaway(countries);

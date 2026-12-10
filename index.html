@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Last Cold Year</title>
-    <link rel="stylesheet" href="style.css?v=3" />
-    <script src="main.js?v=2" type="module"></script>
+    <link rel="stylesheet" href="style.css?v=4" />
+    <script src="main.js?v=3" type="module"></script>
   </head>
   <body>
     <header>
@@ -139,20 +139,36 @@
       </section>
 
       <section id="takeaway">
-        <h2>What to take away</h2>
+        <h2>The Take Away</h2>
         <p>
-          For most of the last century a cold year was an ordinary thing, and
-          every country had them. But the last one anywhere was in 2012, and
-          since then not a single country has dipped below its own normal even
-          once. So a child born in 2013 has only ever known a warm world, and
-          the only thing that changes from country to country is how warm.
+          The main finding is that the distribution of annual anomalies has shifted so far that its lower tail no longer crosses zero. In the 1960s more than half of all country years were below the baseline. Since 2013 the count is exactly zero, across every country with data, for twelve years in a row.
+        </p>
+        <dl class="stats">
+          <div><dt>Last cold year anywhere</dt><dd id="stat-last">2012</dd></div>
+          <div><dt>Countries with a cold year since 2013</dt><dd id="stat-since">0</dd></div>
+          <div><dt>Countries above +1 °C in 2024</dt><dd id="stat-above">97%</dd></div>
+          <div><dt>Median warming, 2015 to 2024</dt><dd id="stat-median">+1.4 °C</dd></div>
+        </dl>
+        <h3>Share of all country years that were colder than normal</h3>
+        <svg id="decade-chart" viewBox="0 0 960 300" role="img"
+          aria-label="Bar chart of the percent of country years below the baseline in each decade"></svg>
+        <p>
+          This chart pools every country and every year in a decade and shows the percent with an anomaly below 0. It falls from 56 percent in 1961 to 1970 to 12 percent in the 1990s, then to 0.2 percent in 2011 to 2020 and 0 after that. Over the same period the mean anomaly across countries moved from about 0 to plus 1.6 degrees Celsius. The decline is not a slow fade. Most of it happens between the 1970s and the 2000s.
+        </p>
+        <h3>When each country had its last cold year</h3>
+        <svg id="lastcold-chart" viewBox="0 0 960 300" role="img"
+          aria-label="Bar chart of the number of countries grouped by the decade of their last colder than normal year"></svg>
+        <p>
+          This chart groups the 225 countries by the decade of their last colder than normal year. The largest group is the 1990s with 103 countries, so for almost half the world the cold years ended more than 25 years ago. Only 11 countries had one in the 2010s, and the final three were Namibia, Tajikistan and Timor Leste in 2012. Eight countries have no cold year anywhere in the data.
         </p>
         <p>
-          This is easy to miss in a single global average line, because an
-          average hides whether anyone is still getting cold years. Counting
-          countries one at a time shows that nobody is. It also works because
-          you commit to a guess before you see the answer, and then you find
-          the answer inside your own lifetime instead of inside a statistic.
+          The result does not depend on counting every country equally. When I weight by population, about 93 percent of people lived in a country with a cold year in 1968, and that share has not been above about 2 percent since 1998.
+        </p>
+        <p>
+          The warming that replaced the cold years is not uniform. The ten year mean for 2015 to 2024 ranges from plus 0.5 degrees in Chile to plus 3.5 in Svalbard, with a median of plus 1.4. In 2024 alone, 97 percent of countries were more than 1 degree above their baseline and 78 percent were more than 1.5 degrees above it.
+        </p>
+        <p>
+          A single global mean cannot show any of this, because a mean describes the center of a distribution and says nothing about its tail. Counting countries below the baseline is a direct measure of that tail, and the tail is now empty. So a child born in 2013 has only ever known a warm world, and the only thing that changes from country to country is how warm.
         </p>
       </section>
 
