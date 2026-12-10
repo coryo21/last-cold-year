@@ -348,27 +348,87 @@ footer {
 
 .stats {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-  gap: 0.75rem;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 0.9rem;
   margin: 1.5rem 0;
 }
 
-.stats div {
-  padding: 0.9rem 1rem;
+.stats > div {
+  padding: 1rem 1.1rem;
   border: 1px solid var(--line);
+  border-top: 5px solid var(--cold);
   border-radius: 6px;
+  background: #f3f7fb;
+  transition: transform 200ms;
+}
+
+.stats > div.warm {
+  border-top-color: var(--warm);
+  background: #fcf4f4;
+}
+
+.stats > div:hover {
+  transform: translateY(-4px);
 }
 
 .stats dt {
+  font-size: 0.8rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--muted);
+  min-height: 2.6em;
+}
+
+.stats dd {
+  margin: 0;
+}
+
+.stats .stat-value {
+  font-size: 2.6rem;
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--cold);
+}
+
+.stats .warm .stat-value {
+  color: var(--warm);
+}
+
+.stats .stat-note {
   font-size: 0.85rem;
   color: var(--muted);
 }
 
-.stats dd {
-  margin: 0.2em 0 0;
-  font-size: 1.8rem;
-  font-weight: 600;
-  line-height: 1.1;
+.mini {
+  display: block;
+  width: 100%;
+  height: 40px;
+  margin: 0.5rem 0 0.4rem;
+  fill: var(--cold);
+}
+
+.warm .mini {
+  fill: var(--warm);
+}
+
+.mini .empty {
+  fill: none;
+  stroke: var(--cold);
+  stroke-width: 1.5;
+}
+
+.mini .track {
+  fill: var(--line);
+}
+
+.mini circle {
+  fill-opacity: 0.25;
+}
+
+.mini line {
+  stroke: var(--ink);
+  stroke-width: 2;
 }
 
 #takeaway h3 {

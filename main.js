@@ -596,6 +596,63 @@ function renderTakeaway(countries) {
   document.getElementById('stat-above').textContent = d3.format('.0%')(above);
   document.getElementById('stat-median').textContent = `${d3.format('+.1f')(median)} °C`;
 
+  const lastIndex = YEARS.indexOf(lastYear);
+  const lastNames = countries
+    .filter((c) => c.values[lastIndex] !== null && c.values[lastIndex] < 0)
+    .map((c) => c.name);
+  const yearsSince = YEARS.filter((year) => year > lastYear);
+  const recents = countries.map((c) => c.recent).filter((v) => v !== undefined);
+  const formatDegrees = d3.format('+.1f');
+
+  document.getElementById('note-last').textContent = listNames(lastNames);
+  document.getElementById('note-since').textContent = `${yearsSince.length} years in a row with none`;
+  document.getElementById('note-above').textContent =
+    `${latest.filter((v) => v > 1).length} of ${latest.length} countries`;
+  document.getElementById('note-median').textContent =
+    `Lowest ${formatDegrees(d3.min(recents))}, highest ${formatDegrees(d3.max(recents))}`;
+
+  const miniX = d3.scaleBand().domain(YEARS).range([0, 200]).padding(0.1);
+  const miniY = d3.scaleLinear().domain([0, d3.max(YEARS, (year, i) => coldCount(i))]).range([40, 2]);
+  d3.select('#mini-last')
+    .selectAll('rect')
+    .data(YEARS)
+    .join('rect')
+    .attr('x', (year) => miniX(year))
+    .attr('y', (year, i) => miniY(coldCount(i)))
+    .attr('width', miniX.bandwidth())
+    .attr('height', (year, i) => 40 - miniY(coldCount(i)));
+
+  const boxX = d3.scaleBand().domain(yearsSince).range([0, 200]).padding(0.2);
+  d3.select('#mini-since')
+    .selectAll('rect')
+    .data(yearsSince)
+    .join('rect')
+    .attr('class', 'empty')
+    .attr('x', (year) => boxX(year))
+    .attr('y', 20 - boxX.bandwidth() / 2)
+    .attr('width', boxX.bandwidth())
+    .attr('height', boxX.bandwidth());
+
+  const meter = d3.select('#mini-above');
+  meter.append('rect').attr('class', 'track').attr('y', 14).attr('width', 200).attr('height', 12);
+  meter.append('rect').attr('y', 14).attr('width', 200 * above).attr('height', 12);
+
+  const stripX = d3.scaleLinear().domain([0, d3.max(recents)]).nice().range([4, 196]);
+  const strip = d3.select('#mini-median');
+  strip
+    .selectAll('circle')
+    .data(recents)
+    .join('circle')
+    .attr('cx', (v) => stripX(v))
+    .attr('cy', 20)
+    .attr('r', 4);
+  strip
+    .append('line')
+    .attr('x1', stripX(median))
+    .attr('x2', stripX(median))
+    .attr('y1', 4)
+    .attr('y2', 36);
+
   const decades = d3.range(1961, 2025, 10).map((start) => {
     const end = Math.min(start + 9, 2024);
     const cells = countries.flatMap((c) =>

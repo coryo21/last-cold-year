@@ -4,8 +4,8 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>The Last Cold Year</title>
-    <link rel="stylesheet" href="style.css?v=4" />
-    <script src="main.js?v=3" type="module"></script>
+    <link rel="stylesheet" href="style.css?v=5" />
+    <script src="main.js?v=4" type="module"></script>
   </head>
   <body>
     <header>
@@ -59,7 +59,6 @@
           temperature came in below their own 1951 to 1980 average. Hover a bar
           for the numbers.
         </p>
-        <h3>How to read this chart</h3>
         <p>
           This is a bar chart of a count over time. The horizontal axis is a band scale with one band for each year from 1961 to 2024. The vertical axis is a linear scale that starts at zero, and the height of each bar is the number of countries with an anomaly below 0 in that year. Starting at zero matters here because the bar lengths can be compared directly.
         </p>
@@ -95,7 +94,6 @@
           earliest at the top. Hover a cell for the country, year and value.
           Click a row to select that country. Gray means no data.
         </p>
-        <h3>How to read this chart</h3>
         <p>
           This is a heatmap with 225 rows and 64 columns, which is 14,400 cells. Each cell is one country in one year, and the anomaly is encoded as color. Position only tells you which country and which year you are looking at.
         </p>
@@ -126,7 +124,6 @@
           number. The country you picked in part 2 is circled. Countries with
           no data for these years are left out.
         </p>
-        <h3>How to read this chart</h3>
         <p>
           This is a ranked dot plot. For each country I took the mean anomaly over the last ten years, 2015 to 2024, and skipped any missing years. The vertical axis is a linear scale that starts at zero and shows that ten year mean in degrees Celsius. The countries are then sorted from the smallest value to the largest and spread evenly from left to right, so the horizontal position is only the rank. The height of the dot is the number.
         </p>
@@ -144,10 +141,30 @@
           The main finding is that the distribution of annual anomalies has shifted so far that its lower tail no longer crosses zero. In the 1960s more than half of all country years were below the baseline. Since 2013 the count is exactly zero, across every country with data, for twelve years in a row.
         </p>
         <dl class="stats">
-          <div><dt>Last cold year anywhere</dt><dd id="stat-last">2012</dd></div>
-          <div><dt>Countries with a cold year since 2013</dt><dd id="stat-since">0</dd></div>
-          <div><dt>Countries above +1 °C in 2024</dt><dd id="stat-above">97%</dd></div>
-          <div><dt>Median warming, 2015 to 2024</dt><dd id="stat-median">+1.4 °C</dd></div>
+          <div class="cold">
+            <dt>Last cold year anywhere</dt>
+            <dd id="stat-last" class="stat-value">2012</dd>
+            <dd><svg id="mini-last" class="mini" viewBox="0 0 200 40" role="img" aria-hidden="true"></svg></dd>
+            <dd id="note-last" class="stat-note"></dd>
+          </div>
+          <div class="cold">
+            <dt>Countries with a cold year since 2013</dt>
+            <dd id="stat-since" class="stat-value">0</dd>
+            <dd><svg id="mini-since" class="mini" viewBox="0 0 200 40" role="img" aria-hidden="true"></svg></dd>
+            <dd id="note-since" class="stat-note"></dd>
+          </div>
+          <div class="warm">
+            <dt>Countries above +1 °C in 2024</dt>
+            <dd id="stat-above" class="stat-value">97%</dd>
+            <dd><svg id="mini-above" class="mini" viewBox="0 0 200 40" role="img" aria-hidden="true"></svg></dd>
+            <dd id="note-above" class="stat-note"></dd>
+          </div>
+          <div class="warm">
+            <dt>Median warming, 2015 to 2024</dt>
+            <dd id="stat-median" class="stat-value">+1.4 °C</dd>
+            <dd><svg id="mini-median" class="mini" viewBox="0 0 200 40" role="img" aria-hidden="true"></svg></dd>
+            <dd id="note-median" class="stat-note"></dd>
+          </div>
         </dl>
         <h3>Share of all country years that were colder than normal</h3>
         <svg id="decade-chart" viewBox="0 0 960 300" role="img"
